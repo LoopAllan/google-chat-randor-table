@@ -253,3 +253,22 @@ test('never renders inside the composer, even while Chat has it non-editable (re
   assert.equal(document.querySelectorAll('.mdtable-wrapper').length, 0);
   assert.equal(document.querySelectorAll('[data-mdtable-hidden]').length, 0);
 });
+
+test('reads rows that start with a Chat autolink, ignoring the link\'s hidden tooltip markup', () => {
+  // Trimmed from a real sent message (2026-12-21): Chat puts a hidden <div> placeholder
+  // and a hover tooltip <div> holding the URL next to every autolink. Read as blocks,
+  // they break the row into "| ", "VIPOP-48698", the URL and " | In Testing |".
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, 'fixtures/chat-message-autolinks.html'), 'utf8');
+  const { document, enhancer } = setup(html);
+
+  enhancer.scan(document.body);
+
+  assert.deepEqual(
+    [...document.querySelectorAll('tbody tr')].map((row) => [...row.cells].map((cell) => cell.textContent)),
+    [
+      ['VIPOP-48698', 'In Testing', '新增 GET /purchase-lists/{id}'],
+      ['VIPOP-49779', '已關閉', 'POST /company/purchasable-validate'],
+    ],
+  );
+  assert.equal(visibleText(document.getElementById('msg')), '子單\n\n[table]\n子單全部都在 104vip-weborder。');
+});

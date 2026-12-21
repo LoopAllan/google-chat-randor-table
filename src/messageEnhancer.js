@@ -44,7 +44,9 @@
     const processed = new WeakMap();
 
     const isWrapper = (element) => element.classList.contains(WRAPPER_CLASS);
-    const readMap = (element) => mapText(element, isWrapper);
+    // Our rendered tables and Chat's link tooltips are not message text.
+    const isNotMessageText = (element) => isWrapper(element) || element.matches(chatDom.LINK_DECORATION);
+    const readMap = (element) => mapText(element, isNotMessageText);
     const hasTable = (text) => text.includes('|') && findTables(text).length > 0;
 
     function isOwnNode(node) {

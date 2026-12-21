@@ -52,7 +52,7 @@ Chrome extension（Manifest V3）：把 Google Chat 訊息泡泡裡的 GFM markd
 
 | 模組 | 職責 |
 |---|---|
-| `src/chatDom.js` | Google Chat DOM 結構的唯一來源（輸入框、程式碼區塊、工具列的選擇器、設定游標、送出訊息）；Chat 改版時只改這裡 |
+| `src/chatDom.js` | Google Chat DOM 結構的唯一來源（輸入框、程式碼區塊、工具列、連結 tooltip 的選擇器、設定游標、送出訊息）；Chat 改版時只改這裡 |
 | `src/tableParser.js` | 純函式：在文字中找出表格與其字元位置（對齊、跳脫 `\|`、補齊欄位數） |
 | `src/textExtractor.js` | 取元素文字並記錄每個 text node / `<br>` 對應的字元範圍（不依賴 layout） |
 | `src/inlineMarkdown.js` | 儲存格內的 markdown（粗體、斜體、刪除線、程式碼、連結、`<br>`）→ DOM，只用 DOM API 建立節點（防 XSS） |
