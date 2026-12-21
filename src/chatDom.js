@@ -19,6 +19,13 @@
   const COMPOSER_CODE_BLOCK = CODE_BLOCK.split(', ').map((block) => `${COMPOSER} ${block}`).join(', ');
   /** Tool bar Chat puts next to a sent code block (word-wrap toggle). */
   const CODE_BLOCK_TOOLS = '[exclude-from-clipboard]';
+  /**
+   * Markup Chat puts next to every autolink in a sent message: a hidden placeholder
+   * <div tooltip-id> before it and a hover tooltip <div role="tooltip"> holding the
+   * URL after it (verified 2026-12-21). Not message text: read as blocks, they split
+   * the line the link sits on.
+   */
+  const LINK_DECORATION = '[tooltip-id], [role="tooltip"]';
   /** Our own layer for composer previews; the message renderer must not scan it. */
   const PREVIEW_LAYER_CLASS = 'mdtable-composer-layer';
 
@@ -64,7 +71,8 @@
   }
 
   const api = {
-    EDITABLE, COMPOSER, TYPING_AREA, CODE_BLOCK, COMPOSER_CODE_BLOCK, CODE_BLOCK_TOOLS, PREVIEW_LAYER_CLASS,
+    EDITABLE, COMPOSER, TYPING_AREA, CODE_BLOCK, COMPOSER_CODE_BLOCK, CODE_BLOCK_TOOLS, LINK_DECORATION,
+    PREVIEW_LAYER_CLASS,
     editableAncestor, codeBlockAncestor, setCaret, sendMessage,
   };
   if (typeof module === 'object' && module.exports) {
