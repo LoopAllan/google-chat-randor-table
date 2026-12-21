@@ -8,6 +8,8 @@
     body { font: 14px system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
     .bubble { background: #f1f3f4; border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
     .bubble.dark { background: #303134; color: #e8eaed; }
+    .bubble.own { background: #d3e3fd; }
+    .bubble.own.dark { background: #004a77; }
   </style>
 </head>
 <body>
@@ -16,6 +18,10 @@
 
   <!-- Mimics a Chat bubble: plain text with <br> line breaks, inline formatting already applied. -->
   <div class="bubble"><span id="plain">本週數據：<br>| 服務 | 錯誤數 | 狀態 |<br>| :-- | --: | :-: |<br>| api-a | 12 | <b>OK</b> |<br>| api-b | 340 | 異常 |<br>以上</span></div>
+
+  <!-- Your own messages sit in a tinted bubble; the table keeps its own surface (issue #1). -->
+  <div class="bubble own"><span>| 服務 | 錯誤數 |<br>| --- | --: |<br>| api-a | 12 |<br>| api-b | 340 |<br>| api-c | 0 |</span></div>
+  <div class="bubble own dark"><span>| 服務 | 錯誤數 |<br>| --- | --: |<br>| api-a | 12 |<br>| api-b | 340 |<br>| api-c | 0 |</span></div>
 
   <!-- Mimics a Chat code block. -->
   <div class="bubble dark"><span>貼在 code block 裡：</span><pre id="code">| key | value |
@@ -37,6 +43,7 @@
   <script src="../src/textExtractor.js"></script>
   <script src="../src/inlineMarkdown.js"></script>
   <script src="../src/tableRenderer.js"></script>
+  <script src="../src/colorTheme.js"></script>
   <script src="../src/messageEnhancer.js"></script>
   <script src="../src/tableWatcher.js"></script>
   <script src="../src/htmlTable.js"></script>

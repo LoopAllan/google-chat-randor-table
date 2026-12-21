@@ -30,6 +30,19 @@ table.mdtable {
   color: inherit;
 }
 
+/*
+ * Own surface, so a table in a tinted bubble (your own messages are blue) is not
+ * tinted with it (issue #1). The header and zebra shades are translucent and sit on it.
+ * Without a theme (unreadable text color) the table stays transparent.
+ */
+.mdtable-wrapper[data-mdtable-theme="light"] table.mdtable {
+  background: #fff;
+}
+
+.mdtable-wrapper[data-mdtable-theme="dark"] table.mdtable {
+  background: #1f1f1f;
+}
+
 table.mdtable th,
 table.mdtable td {
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);

@@ -272,3 +272,27 @@ test('reads rows that start with a Chat autolink, ignoring the link\'s hidden to
   );
   assert.equal(visibleText(document.getElementById('msg')), '子單\n\n[table]\n子單全部都在 104vip-weborder。');
 });
+
+test('marks the rendered table with the theme of the message it sits in', () => {
+  const { document } = new JSDOM('<!doctype html><body></body>').window;
+  document.body.innerHTML = `<div id="msg">${TABLE_HTML}</div>`;
+  const seen = [];
+  const themeOf = (element) => {
+    seen.push(element.id);
+    return 'dark';
+  };
+  const enhancer = createMessageEnhancer({ findTables, mapText, renderTable, doc: document, themeOf });
+
+  enhancer.scan(document.body);
+
+  assert.equal(document.querySelector('.mdtable-wrapper').getAttribute('data-mdtable-theme'), 'dark');
+  assert.deepEqual(seen, ['msg']);
+});
+
+test('leaves the theme unset when it cannot be told', () => {
+  const { document, enhancer } = setup(`<div id="msg">${TABLE_HTML}</div>`);
+
+  enhancer.scan(document.body);
+
+  assert.equal(document.querySelector('.mdtable-wrapper').hasAttribute('data-mdtable-theme'), false);
+});

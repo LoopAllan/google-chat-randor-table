@@ -19,6 +19,7 @@
         "src/markdownShortcuts.js",
         "src/cellEditing.js",
         "src/tableRenderer.js",
+        "src/colorTheme.js",
         "src/messageEnhancer.js",
         "src/tableWatcher.js",
         "src/htmlTable.js",

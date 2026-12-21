@@ -22,7 +22,7 @@ Chrome extension（Manifest V3）：把 Google Chat 訊息泡泡裡的 GFM markd
 
 **建議包在 ``` code block 裡送出**：Google Chat 會把儲存格裡的 `*x*`、`_x_` 轉成粗體或斜體，也可能吃掉空白；放在 code block 裡最穩。
 
-每張表格下方有「顯示原文 / 顯示表格」切換。
+每張表格下方有「顯示原文 / 顯示表格」切換。表格有自己的底色（淺色主題白色、深色主題深灰），不會跟著訊息泡泡變色。
 
 **儲存格內的格式**：支援 `**粗體**`、`*斜體*`、`~~刪除線~~`、`` `程式碼` ``、`[連結](https://…)`、直接貼網址，以及用 `<br>` 換行（GitHub 的慣例）。Notion 複製出來、儲存格內直接換行的表格也讀得懂。其他 HTML 一律當純文字顯示，連結只允許 http、https、mailto。
 
@@ -59,6 +59,7 @@ Chrome extension（Manifest V3）：把 Google Chat 訊息泡泡裡的 GFM markd
 | `src/markdownShortcuts.js` | 打字時游標前剛完成的 markdown 語法換成格式元素；什麼算完成交給 `inlineMarkdown.js` 判斷 |
 | `src/cellEditing.js` | 預覽儲存格的就地編輯：方向鍵 / Tab / Enter 移動、輸入法、純文字貼上、⌘/Ctrl+Enter 送出，停頓或離開格子時回報該格的 markdown |
 | `src/tableRenderer.js` | 表格 → DOM，儲存格內容交給注入的 `renderCell`（預設純文字） |
+| `src/colorTheme.js` | 純函式：從文字顏色判斷淺色或深色主題，讓訊息裡的表格有自己的底色，不被訊息泡泡的顏色（自己的訊息是藍色）染色 |
 | `src/messageEnhancer.js` | 找出含表格的訊息，**只隱藏表格那幾行的節點**並在原位插入表格；處理編輯和移除 |
 | `src/tableWatcher.js` | MutationObserver 監看新增、編輯、刪除，批次掃描 |
 | `src/htmlTable.js` | 從任何來源的 HTML `<table>` 讀出儲存格，格式轉 markdown、合併儲存格展開；`readCell` 也用來把編輯中的預覽儲存格轉回 markdown |

@@ -22,6 +22,7 @@
   const VERDICT = { HAS_TABLE: 'has-table', NO_TABLE: 'no-table', TOO_LARGE: 'too-large' };
   const CONTAINER_ATTRIBUTE = 'data-mdtable-container';
   const HIDDEN_ATTRIBUTE = 'data-mdtable-hidden';
+  const THEME_ATTRIBUTE = 'data-mdtable-theme';
   const WRAPPER_CLASS = 'mdtable-wrapper';
   const SOURCE_SPAN_CLASS = 'mdtable-source';
   // Chat DOM knowledge lives in chatDom.js (loaded first by the manifest).
@@ -39,7 +40,12 @@
   const LABEL_SHOW_SOURCE = '顯示原文';
   const LABEL_SHOW_TABLE = '顯示表格';
 
-  function createMessageEnhancer({ findTables, mapText, renderTable, doc }) {
+  /**
+   * @param {object} deps
+   * @param {(element: Element) => ('light'|'dark'|null)} [deps.themeOf] theme of the message a
+   *   table sits in; the table gets its own surface so it does not take the bubble's color
+   */
+  function createMessageEnhancer({ findTables, mapText, renderTable, doc, themeOf = () => null }) {
     /** container element -> { sourceText, groups: Array<{ wrapper, hidden: Element[], spans: Element[] }> } */
     const processed = new WeakMap();
 
@@ -179,9 +185,12 @@
       group.toggle.textContent = state === 'table' ? LABEL_SHOW_SOURCE : LABEL_SHOW_TABLE;
     }
 
-    function createWrapper(table) {
+    function createWrapper(table, theme) {
       const wrapper = doc.createElement('div');
       wrapper.className = WRAPPER_CLASS;
+      if (theme !== null) {
+        wrapper.setAttribute(THEME_ATTRIBUTE, theme);
+      }
       const rendered = wrapper.appendChild(renderTable(table, doc));
       const toggle = doc.createElement('button');
       toggle.type = 'button';
@@ -190,12 +199,12 @@
       return { wrapper, rendered, toggle };
     }
 
-    function renderGroup(container, leaves, range) {
+    function renderGroup(container, leaves, range, theme) {
       const rangeLeaves = leaves
         .filter((leaf) => leaf.start >= range.start && leaf.end <= range.end)
         .map((leaf) => leaf.node);
       const { hidden, spans } = toHideableElements(topmostNodesIn(container, rangeLeaves));
-      const { wrapper, rendered, toggle } = createWrapper(range.table);
+      const { wrapper, rendered, toggle } = createWrapper(range.table, theme);
       hidden[0].parentNode.insertBefore(wrapper, hidden[0]);
       hidden.push(...codeBlockToolsOf(hidden));
 
@@ -223,7 +232,9 @@
       }
       splitAtBoundaries(leaves, ranges.flatMap((range) => [range.start, range.end]));
       const splitLeaves = readMap(container).leaves;
-      const groups = ranges.map((range) => renderGroup(container, splitLeaves, range));
+      // Read once per message, not per table: a computed style read is the expensive part.
+      const theme = themeOf(container);
+      const groups = ranges.map((range) => renderGroup(container, splitLeaves, range, theme));
 
       container.setAttribute(CONTAINER_ATTRIBUTE, '');
       processed.set(container, { sourceText: text, groups });

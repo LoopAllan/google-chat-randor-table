@@ -10,7 +10,7 @@
     createMessageEnhancer, createTableWatcher, findTables, mapText, textLeafAt, renderTable, overlayPlacement,
     createPasteConverter, createClipboardReader, createHtmlTableReader, toMarkdownTable, createComposerInserter, browserStrategies,
     tableModel, createTableEditor, createEditorLauncher, createComposerTableLocator,
-    createCodeBlockWriter, createComposerPreview, renderInline, applyShortcut, createCellEditing,
+    createCodeBlockWriter, createComposerPreview, renderInline, applyShortcut, createCellEditing, themeOfTextColor,
   } = root.MdTable;
   const renderFormattedTable = (table, doc) => renderTable(table, doc, { renderCell: renderInline });
   // Gmail's own compose window supports real HTML tables, so only Chat frames get composer features.
@@ -83,7 +83,13 @@
   }
 
   function startRenderer() {
-    const enhancer = createMessageEnhancer({ findTables, mapText, renderTable: renderFormattedTable, doc: document });
+    const enhancer = createMessageEnhancer({
+      findTables,
+      mapText,
+      renderTable: renderFormattedTable,
+      doc: document,
+      themeOf: (element) => themeOfTextColor(root.getComputedStyle(element).color),
+    });
     createTableWatcher({
       root: document.body,
       enhancer,
